@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karkairy Ultra | Hub</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#050505">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --neon-green: #00ff66;
+            --neon-gold: #ffd700;
+            --deep-dark: #050505;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--deep-dark);
+            color: #e0e0e0;
+            margin: 0;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 255, 102, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 215, 0, 0.05) 0%, transparent 40%);
+        }
+
+        /* واجهة العرض (عند مسح الكود) */
+        #profile-view {
+            display: none;
+            min-height: 100vh;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--neon-green);
+            border-radius: 25px;
+            padding: 40px 20px;
+            max-width: 450px;
+            margin: auto;
+            box-shadow: 0 0 40px rgba(0, 255, 102, 0.15);
+        }
+
+        .avatar {
+            width: 110px; height: 110px;
+            border-radius: 50%;
+            border: 2px solid var(--neon-gold);
+            padding: 5px;
+            margin-bottom: 15px;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 16px;
+            margin: 12px 0;
+            border-radius: 15px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px);
+            background: var(--neon-green);
+            color: #000;
+            box-shadow: 0 10px 20px rgba(0, 255, 102, 0.3);
+        }
+
+        /* واجهة التحكم */
+        header { 
+            padding: 25px; 
+            text-align: center; 
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(0,0,0,0.5);
+        }
+
+        .neon-text {
+            color: var(--neon-green);
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.5);
+            letter-spacing: 2px;
+            font-size: 1.5rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #000;
+            padding: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            color: #777;
+            padding: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .nav-btn.active {
+            color: var(--neon-green);
+            border-bottom: 2px solid var(--neon-green);
+        }
+
+        .main-container {
+            padding: 20px;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .tab-content { display: none; animation: fadeIn 0.5s ease; }
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .glass-card {
+            background: var(--glass);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            border-radius: 12px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: var(--neon-green); }
+
+        .cta-btn {
+            background: transparent;
+            color: var(--neon-green);
+            border: 2px solid var(--neon-green);
+            padding: 15px;
+            width: 100%;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        .cta-btn:hover {
+            background: var(--neon-green);
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.4);
+        }
+
+        #qrcode-res {
+            background: white;
+            padding: 15px;
+            display: inline-block;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="profile-view">
+        <div class="profile-card">
+            <img src="https://cdn-icons-png.flaticon.com/512/8727/8727650.png" class="avatar" id="view-img">
+            <h2 id="view-name" style="margin: 10px 0; color: var(--neon-gold);"></h2>
+            <p id="view-bio" style="color: #aaa; margin-bottom: 25px;"></p>
+            <div id="links-render"></div>
+            <button class="cta-btn" onclick="location.href=location.origin+location.pathname" style="margin-top: 30px; font-size: 0.7rem;">Create Your Own Hub</button>
+        </div>
+    </div>
+
+    <div id="admin-view">
+        <header><h1 class="neon-text">KARKAIRY ULTRA v3</h1></header>
+
+        <nav class="nav-tabs">
+            <button class="nav-btn active" onclick="switchTab('creator')">CREATOR</button>
+            <button class="nav-btn" onclick="switchTab('utils')">UTILS</button>
+            <button class="nav-btn" onclick="switchTab('dev')">INFO</button>
+        </nav>
+
+        <div class="main-container">
+            <div id="creator" class="tab-content active">
+                <div class="glass-card">
+                    <h3 style="color: var(--neon-gold);">Identity Matrix</h3>
+                    <input type="text" id="name" placeholder="Full Name">
+                    <input type="text" id="bio" placeholder="Short Bio (e.g. Developer)">
+                    <input type="text" id="fb" placeholder="Facebook URL">
+                    <input type="text" id="tg" placeholder="Telegram Username">
+                    <input type="text" id="wa" placeholder="WhatsApp Number">
+                    <input type="text" id="yt" placeholder="YouTube Channel">
+                    <button class="cta-btn" onclick="generateUltraQR()">Generate Secure QR</button>
+                    
+                    <div id="qr-output" style="display:none; text-align:center;">
+                        <div id="qrcode-res"></div>
+                        <p style="color: var(--neon-green); margin-top: 10px; font-size: 0.8rem;">SCAN TO VERIFY IDENTITY</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="utils" class="tab-content">
+                <div class="glass-card">
+                    <h3>Text Analyzer</h3>
+                    <textarea id="txt-input" rows="4" placeholder="Paste code or text..." oninput="analyze()"></textarea>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; text-align:center;">
+                        <div class="glass-card" style="padding:10px">Lines: <span id="l-count" style="color:var(--neon-green)">0</span></div>
+                        <div class="glass-card" style="padding:10px">Words: <span id="w-count" style="color:var(--neon-green)">0</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="dev" class="tab-content">
+                <div class="glass-card" style="text-align:center;">
+                    <p>Executive Manager: <strong>Salah</strong></p>
+                    <p>System: <strong>Karkairy Hub</strong></p>
+                    <p>Status: <span style="color: var(--neon-green);">Online</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        // التبديل بين التبويبات
+        function switchTab(id) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // توليد الـ QR المشفر
+        var qr = new QRCode(document.getElementById("qrcode-res"), { width: 200, height: 200 });
+
+        function generateUltraQR() {
+            const payload = {
+                n: document.getElementById('name').value,
+                b: document.getElementById('bio').value,
+                f: document.getElementById('fb').value,
+                t: document.getElementById('tg').value,
+                w: document.getElementById('wa').value,
+                y: document.getElementById('yt').value
+            };
+
+            // تشفير البيانات بـ Base64 لجعل الرابط أنيقاً
+            const secureData = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+            const url = window.location.origin + window.location.pathname + '?data=' + secureData;
+            
+            qr.makeCode(url);
+            document.getElementById('qr-output').style.display = 'block';
+        }
+
+        // تحليل الرابط عند الفتح
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('data')) {
+                try {
+                    const decodedData = JSON.parse(decodeURIComponent(escape(atob(urlParams.get('data')))));
+                    
+                    document.getElementById('admin-view').style.display = 'none';
+                    document.getElementById('profile-view').style.display = 'block';
+                    
+                    document.getElementById('view-name').innerText = decodedData.n;
+                    document.getElementById('view-bio').innerText = decodedData.b;
+                    
+                    const container = document.getElementById('links-render');
+                    const links = [
+                        { val: decodedData.f, icon: 'fa-facebook', label: 'Facebook', color: '#1877f2' },
+                        { val: decodedData.t, icon: 'fa-telegram', label: 'Telegram', color: '#0088cc', prefix: 'https://t.me/' },
+                        { val: decodedData.w, icon: 'fa-whatsapp', label: 'WhatsApp', color: '#25d366', prefix: 'https://wa.me/' },
+                        { val: decodedData.y, icon: 'fa-youtube', label: 'YouTube Channel', color: '#ff0000' }
+                    ];
+
+                    links.forEach(l => {
+                        if (l.val) {
+                            const a = document.createElement('a');
+                            a.href = (l.prefix || '') + l.val;
+                            a.className = 'social-btn';
+                            a.target = '_blank';
+                            a.innerHTML = `<i class="fa-brands ${l.icon}" style="color:${l.color}"></i> ${l.label}`;
+                            container.appendChild(a);
+                        }
+                    });
+                } catch(e) { console.error("Data integrity failure."); }
+            }
+        };
+
+        // محلل النصوص
+        function analyze() {
+            const t = document.getElementById('txt-input').value;
+            document.getElementById('l-count').innerText = t === "" ? 0 : t.split('\n').length;
+            document.getElementById('w-count').innerText = t.trim().split(/\s+/).filter(x => x).length;
+        }
+
+        // تسجيل الـ Service Worker ليعمل PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>

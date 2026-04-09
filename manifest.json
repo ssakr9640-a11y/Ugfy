@@ -1,0 +1,16 @@
+{
+  "name": "Karkairy Ultra Hub",
+  "short_name": "Karkairy",
+  "description": "The Ultimate Digital Identity App",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#00ff66",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/8727/8727650.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
